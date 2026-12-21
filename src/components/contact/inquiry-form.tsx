@@ -151,7 +151,7 @@ export function InquiryForm() {
           </p>
           <a
             href={state.mailto}
-            className="mt-4 ml-8 inline-flex h-11 items-center gap-2 rounded-full bg-[#2e4d3b] px-5 text-sm font-medium text-[#f6f3eb]"
+            className="mt-4 ml-8 inline-flex h-11 items-center gap-2 rounded-full bg-[var(--btn)] px-5 text-sm font-medium text-[var(--btn-fg)]"
           >
             <Mail className="size-4" strokeWidth={1.75} aria-hidden />
             Email {siteConfig.email}
@@ -163,7 +163,7 @@ export function InquiryForm() {
         <button
           type="submit"
           disabled={pending}
-          className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#2e4d3b] px-7 font-medium text-[#f6f3eb] border border-[#2e4d3b] dark:border-white/15 transition-[transform,opacity,background-color] duration-200 ease-out-expo hover:bg-[#385d47] hover:-translate-y-px disabled:translate-y-0 disabled:opacity-70"
+          className="group inline-flex h-14 items-center justify-center gap-2 rounded-full border border-[var(--btn)] bg-[var(--btn)] px-7 font-medium text-[var(--btn-fg)] transition-[transform,opacity,background-color] duration-200 ease-out-expo hover:bg-[var(--btn-hover)] hover:-translate-y-px disabled:translate-y-0 disabled:opacity-70"
         >
           {pending ? (
             <>

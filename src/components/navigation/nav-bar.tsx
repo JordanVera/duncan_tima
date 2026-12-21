@@ -130,7 +130,7 @@ export function NavBar({ projects }: { projects: NavProject[] }) {
           <Link
             href="/contact"
             aria-current={talkActive ? 'page' : undefined}
-            className="group ml-1 inline-flex h-10 items-center gap-1.5 rounded-full border border-[#2e4d3b] bg-[#2e4d3b] pl-4 pr-3.5 text-sm font-medium text-[#f6f3eb] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-[#385d47] active:translate-y-0 dark:border-white/15"
+            className="group ml-1 inline-flex h-10 items-center gap-1.5 rounded-full border border-[var(--btn)] bg-[var(--btn)] pl-4 pr-3.5 text-sm font-medium text-[var(--btn-fg)] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-[var(--btn-hover)] active:translate-y-0"
           >
             Start a project
             <ArrowUpRight
