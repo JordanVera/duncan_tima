@@ -4,32 +4,35 @@
 
 /* ---------------------------------------------------------------------------
    Semantic tokens. Light values live on :root, dark values on .dark.
-   Aligned to ABCD (A Better Creative Direction) brand palette:
-   Charcoal #1B1B1B, Warm Cream #F6F3EB, Light Gray #E7E6E2, Forest Green #2E4D3B.
+   ABCD palette: #E2DBFF, #FFFFFF, #B0AEFF, #4B5170, #14151B.
+   Periwinkle is for fills and glows. Slate is the readable accent on white.
 --------------------------------------------------------------------------- */
 :root {
-  --bg: #f6f3eb;
-  --surface-1: #efece3;
-  --surface-2: #e7e6e2;
-  --surface-3: #dcdad3;
-  --fg: #1b1b1b;
-  --fg-muted: #4b4b48;
-  --fg-subtle: #6b6b66;
-  --border: rgb(27 27 27 / 0.12);
-  --border-strong: rgb(27 27 27 / 0.24);
-  --inverse-bg: #1b1b1b;
-  --inverse-fg: #f6f3eb;
-  --glass: rgb(246 243 235 / 0.72);
-  --glass-strong: rgb(246 243 235 / 0.9);
-  --glass-border: rgb(27 27 27 / 0.1);
-  --media-frame: #e7e6e2;
-  --focus: #2e4d3b;
+  --bg: #ffffff;
+  --surface-1: #f6f4ff;
+  --surface-2: #ece8ff;
+  --surface-3: #e2dbff;
+  --fg: #14151b;
+  --fg-muted: #4b5170;
+  --fg-subtle: #6b708a;
+  --border: rgb(20 21 27 / 0.12);
+  --border-strong: rgb(20 21 27 / 0.24);
+  --inverse-bg: #14151b;
+  --inverse-fg: #ffffff;
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-strong: rgb(255 255 255 / 0.9);
+  --glass-border: rgb(20 21 27 / 0.1);
+  --media-frame: #e2dbff;
+  --focus: #4b5170;
   --danger: #8a1c1c;
-  --accent: #2e4d3b;
-  --accent-2: #406b52;
-  --success: #2e4d3b;
+  --accent: #4b5170;
+  --accent-2: #b0aeff;
+  --success: #4b5170;
   --warning: #a66308;
-  --shadow-float: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 12px 40px -12px rgb(27 27 27 / 0.16);
+  --btn: #b0aeff;
+  --btn-fg: #14151b;
+  --btn-hover: color-mix(in srgb, #b0aeff 72%, #4b5170);
+  --shadow-float: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 12px 40px -12px rgb(20 21 27 / 0.16);
 
   --nav-offset: 6.5rem;
   --container: 88rem;
@@ -45,28 +48,31 @@
 }
 
 .dark {
-  --bg: #0f100f;
-  --surface-1: #171917;
-  --surface-2: #1f221f;
-  --surface-3: #292d29;
-  --fg: #f6f3eb;
-  --fg-muted: #b3b2ab;
-  --fg-subtle: #878680;
-  --border: rgb(246 243 235 / 0.11);
-  --border-strong: rgb(246 243 235 / 0.22);
-  --inverse-bg: #f6f3eb;
-  --inverse-fg: #1b1b1b;
-  --glass: rgb(23 25 23 / 0.62);
-  --glass-strong: rgb(18 20 18 / 0.86);
-  --glass-border: rgb(246 243 235 / 0.11);
-  --media-frame: #161816;
-  --focus: #4f8a68;
+  --bg: #14151b;
+  --surface-1: #1c1e28;
+  --surface-2: #252734;
+  --surface-3: #2d3041;
+  --fg: #ffffff;
+  --fg-muted: #e2dbff;
+  --fg-subtle: #b0aeff;
+  --border: rgb(226 219 255 / 0.12);
+  --border-strong: rgb(226 219 255 / 0.22);
+  --inverse-bg: #ffffff;
+  --inverse-fg: #14151b;
+  --glass: rgb(20 21 27 / 0.62);
+  --glass-strong: rgb(20 21 27 / 0.86);
+  --glass-border: rgb(226 219 255 / 0.12);
+  --media-frame: #1a1c28;
+  --focus: #b0aeff;
   --danger: #ff9b9b;
-  --accent: #4f8a68;
-  --accent-2: #72ab89;
-  --success: #5ca679;
+  --accent: #b0aeff;
+  --accent-2: #e2dbff;
+  --success: #b0aeff;
   --warning: #fbbf24;
-  --shadow-float: 0 1px 0 rgb(246 243 235 / 0.05) inset, 0 16px 48px -16px rgb(0 0 0 / 0.72);
+  --btn: #b0aeff;
+  --btn-fg: #14151b;
+  --btn-hover: color-mix(in srgb, #b0aeff 72%, #4b5170);
+  --shadow-float: 0 1px 0 rgb(226 219 255 / 0.06) inset, 0 16px 48px -16px rgb(0 0 0 / 0.72);
 
   color-scheme: dark;
 }
@@ -150,8 +156,8 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: #f6f3eb;
+    background: #e2dbff;
+    color: #14151b;
   }
 
   h1, h2, h3, h4, [id] {

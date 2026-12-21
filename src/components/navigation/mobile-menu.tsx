@@ -213,7 +213,7 @@ export function MobileMenu({
                     <Link
                       href="/contact"
                       onClick={() => setOpen(false)}
-                      className="inline-flex h-14 items-center justify-between rounded-full border border-[#2e4d3b] bg-[#2e4d3b] px-6 text-base font-medium text-[#f6f3eb] dark:border-white/15"
+                      className="inline-flex h-14 items-center justify-between rounded-full border border-[var(--btn)] bg-[var(--btn)] px-6 text-base font-medium text-[var(--btn-fg)]"
                     >
                       Start a project
                       <ArrowUpRight className="size-5" strokeWidth={1.75} aria-hidden />

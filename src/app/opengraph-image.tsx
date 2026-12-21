@@ -22,8 +22,8 @@ export default async function OpengraphImage() {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '72px 80px',
-        background: '#1b1b1b',
-        color: '#f6f3eb',
+        background: '#14151b',
+        color: '#ffffff',
       }}
     >
       <div
@@ -42,7 +42,7 @@ export default async function OpengraphImage() {
             fontSize: 20,
             letterSpacing: 3,
             textTransform: 'uppercase',
-            color: '#e7e6e2',
+            color: '#e2dbff',
           }}
         >
           <div
@@ -50,7 +50,7 @@ export default async function OpengraphImage() {
               width: 12,
               height: 12,
               borderRadius: 999,
-              background: '#4f8a68',
+              background: '#b0aeff',
             }}
           />
           Independent Creative Consultancy
@@ -65,7 +65,7 @@ export default async function OpengraphImage() {
             fontSize: 78,
             lineHeight: 1.04,
             letterSpacing: -3,
-            color: '#b3b2ab',
+            color: '#b0aeff',
           }}
         >
           just the beginning.
@@ -77,13 +77,13 @@ export default async function OpengraphImage() {
             alignItems: 'center',
             gap: 16,
             fontSize: 24,
-            color: '#e7e6e2',
+            color: '#e2dbff',
           }}
         >
           <span>Brand Design</span>
-          <span style={{ color: '#4f8a68' }}>·</span>
+          <span style={{ color: '#b0aeff' }}>·</span>
           <span>Digital Experiences</span>
-          <span style={{ color: '#4f8a68' }}>·</span>
+          <span style={{ color: '#b0aeff' }}>·</span>
           <span>Product Design</span>
         </div>
       </div>

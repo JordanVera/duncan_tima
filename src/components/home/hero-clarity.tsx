@@ -437,7 +437,7 @@ const bar = 'rounded-full bg-fg/[0.1]';
 
 const tones = {
   accent: 'bg-accent/15 text-accent',
-  forest: 'bg-accent-2/15 text-accent-2',
+  slate: 'bg-accent-2/15 text-accent',
   success: 'bg-success/15 text-success',
   warning: 'bg-warning/15 text-warning',
   danger: 'bg-danger/15 text-danger',
@@ -479,7 +479,7 @@ function Selection({ label }: { label?: string }) {
         />
       ))}
       {label && (
-        <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-[#2e4d3b] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[#f6f3eb]">
+        <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-[var(--btn)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--btn-fg)]">
           {label}
         </span>
       )}
@@ -508,7 +508,7 @@ function Cursor({ className }: { className?: string }) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="mt-3 rounded-full bg-[#2e4d3b] px-2 py-0.5 text-[10px] font-medium leading-tight text-[#f6f3eb]">
+      <span className="mt-3 rounded-full bg-[var(--btn)] px-2 py-0.5 text-[10px] font-medium leading-tight text-[var(--btn-fg)]">
         ABCD
       </span>
     </span>
@@ -597,7 +597,7 @@ const ROWS: {
     task: 'A · Assess discovery',
     who: 'bg-accent',
     status: 'Active',
-    tone: 'forest',
+    tone: 'slate',
     sla: 62,
     due: '4d',
   },
@@ -699,7 +699,7 @@ function Sidebar() {
   return (
     <div className="flex h-full flex-col gap-0.5 overflow-hidden p-3">
       <span className="mb-3 flex items-center gap-2 px-1.5">
-        <span className="grid size-5 place-items-center rounded-[6px] bg-[#2e4d3b] font-mono text-[9px] font-semibold text-[#f6f3eb]">
+        <span className="grid size-5 place-items-center rounded-[6px] bg-[var(--btn)] font-mono text-[9px] font-semibold text-[var(--btn-fg)]">
           AB
         </span>
         <span className="text-xs font-medium text-fg">ABCD · Studio</span>
@@ -723,7 +723,7 @@ function Sidebar() {
           />
           {item.label}
           {item.badge && (
-            <span className="ml-auto rounded-full bg-[#2e4d3b] px-1.5 text-[10px] leading-4 text-[#f6f3eb]">
+            <span className="ml-auto rounded-full bg-[var(--btn)] px-1.5 text-[10px] leading-4 text-[var(--btn-fg)]">
               {item.badge}
             </span>
           )}
@@ -742,7 +742,7 @@ function Sidebar() {
         </span>
       ))}
       <span className="mt-auto flex items-center gap-2 rounded-md border border-line px-2 py-2">
-        <span className="size-6 shrink-0 rounded-full bg-linear-to-br from-[#2e4d3b] to-accent-2" />
+        <span className="size-6 shrink-0 rounded-full bg-linear-to-br from-[var(--btn)] to-accent-2" />
         <span className="flex min-w-0 flex-col">
           <span className="truncate text-[11px] font-medium text-fg">
             ABCD Consultancy
@@ -814,7 +814,7 @@ function DashHeader() {
           />
         ))}
       </span>
-      <span className="flex h-7 items-center rounded-md bg-[#2e4d3b] px-3 text-[11px] font-medium text-[#f6f3eb] shadow-[0_6px_20px_-6px_var(--accent)]">
+      <span className="flex h-7 items-center rounded-md bg-[var(--btn)] px-3 text-[11px] font-medium text-[var(--btn-fg)] shadow-[0_6px_20px_-6px_var(--accent)]">
         Deliver
       </span>
     </div>
@@ -1000,7 +1000,7 @@ function ChartPanel() {
               data-pop
               className="absolute left-[3%] top-[4%] flex items-center gap-1.5"
             >
-              <span className="grid size-5 place-items-center rounded-full rounded-bl-none bg-[#2e4d3b] text-[9px] font-medium text-[#f6f3eb]">
+              <span className="grid size-5 place-items-center rounded-full rounded-bl-none bg-[var(--btn)] text-[9px] font-medium text-[var(--btn-fg)]">
                 A
               </span>
               <span className="glass rounded-full px-2 py-0.5 text-[10px] text-fg-muted">
@@ -1209,7 +1209,7 @@ function MobileStructure() {
           className="col-start-4 row-start-2 self-center justify-self-end"
         >
           <div className="flex h-6 w-11 items-center rounded-full border border-accent/60 bg-accent/80 p-0.5">
-            <span className="ml-auto size-4.5 rounded-full bg-[#f6f3eb] shadow-sm" />
+            <span className="ml-auto size-4.5 rounded-full bg-on-inverse shadow-sm" />
           </div>
         </Frag>
 
