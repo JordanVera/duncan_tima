@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getProjects, getServices } from "@/lib/content";
+import { getServices, getWorkServices } from "@/lib/content";
 import { AbcdProcessDiagram } from "@/components/case-study/diagram";
 import { ClosingCta } from "@/components/layout/closing-cta";
 import { MediaFrame } from "@/components/ui/media-frame";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const [{ intro, items, toolkit }, projects] = await Promise.all([getServices(), getProjects()]);
+  const [{ intro, items, toolkit }, workServices] = await Promise.all([getServices(), getWorkServices()]);
 
   return (
     <>
@@ -54,7 +54,7 @@ export default async function ServicesPage() {
             href="/projects"
             className="group inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg"
           >
-            See recent case studies
+            See the work
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.75} aria-hidden />
           </Link>
         </div>
@@ -64,7 +64,11 @@ export default async function ServicesPage() {
             <li key={s.number} className="grid gap-6 border-t border-line py-10 md:grid-cols-12 md:gap-8 md:py-14">
               <span className="meta text-accent md:col-span-1 md:pt-3">{s.number}</span>
               <div className="md:col-span-6">
-                <h3 className="text-[clamp(2rem,4.4vw,3.75rem)] font-medium leading-none tracking-[-0.045em]">{s.name}</h3>
+                <h3 className="text-[clamp(2rem,4.4vw,3.75rem)] font-medium leading-none tracking-[-0.045em]">
+                  <Link href={disciplineHref(s.number)} className="transition-colors hover:text-accent">
+                    {s.name}
+                  </Link>
+                </h3>
                 <p className="mt-5 max-w-md text-lead text-fg-muted">{s.description}</p>
                 <ul className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {s.deliverables.map((d) => (
@@ -158,22 +162,22 @@ export default async function ServicesPage() {
           <div className="lg:col-span-5">
             <p className="meta text-accent">Proof in practice</p>
             <h2 id="work-index-title" className="mt-4 text-h2 font-medium">
-              Explore recent engagements
+              Explore the work by service
             </h2>
             <p className="mt-4 max-w-md text-fg-muted">
               See how brand systems, spatial direction, and digital experiences come together across real client engagements.
             </p>
           </div>
           <ul className="flex flex-col lg:col-span-6 lg:col-start-7">
-            {projects.map((p) => (
-              <li key={p.slug} className="border-t border-line first:border-t-0">
+            {workServices.map((service) => (
+              <li key={service.slug} className="border-t border-line first:border-t-0">
                 <Link
-                  href={`/projects/${p.slug}`}
+                  href={service.href}
                   className="group flex min-h-16 items-center justify-between gap-4 py-4"
                 >
                   <span>
-                    <span className="block text-lg font-medium text-fg">{p.name}</span>
-                    <span className="block text-sm text-fg-muted">{p.title}</span>
+                    <span className="block text-lg font-medium text-fg">{service.cardTitle}</span>
+                    <span className="block text-sm text-fg-muted">{service.lead}</span>
                   </span>
                   <ArrowRight
                     className="size-4 shrink-0 text-fg-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-fg"
@@ -194,4 +198,10 @@ export default async function ServicesPage() {
       />
     </>
   );
+}
+
+function disciplineHref(number: string) {
+  if (number === "01") return "/projects/branding";
+  if (number === "02") return "/projects/ux-ui";
+  return "/projects/product-design";
 }

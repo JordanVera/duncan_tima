@@ -6,7 +6,12 @@ import { about } from '@/content/about';
 import { projects } from '@/content/projects';
 import { services, servicesIntro, toolkit } from '@/content/services';
 import { testimonials } from '@/content/testimonials';
-import type { CaseStudyBlock, Project } from '@/content/types';
+import {
+  getWorkServiceBySlug,
+  otherWorkServices,
+  workServices,
+} from '@/content/work-galleries';
+import type { CaseStudyBlock, Project, WorkService, WorkServiceSlug } from '@/content/types';
 
 export async function getProjects(): Promise<Project[]> {
   return projects;
@@ -27,6 +32,18 @@ export async function getNextProject(slug: string): Promise<Project> {
 
 export async function getServices() {
   return { intro: servicesIntro, items: services, toolkit };
+}
+
+export async function getWorkServices(): Promise<WorkService[]> {
+  return workServices;
+}
+
+export async function getWorkService(slug: string): Promise<WorkService | null> {
+  return getWorkServiceBySlug(slug) ?? null;
+}
+
+export async function getOtherWorkServices(slug: WorkServiceSlug): Promise<WorkService[]> {
+  return otherWorkServices(slug);
 }
 
 export async function getAbout() {

@@ -150,3 +150,56 @@ export type About = {
   idealClients: ClientSegment[];
   methodology: MethodologyStep[];
 };
+
+export type WorkServiceSlug =
+  | "ux-ui"
+  | "branding"
+  | "product-design"
+  | "brand-and-ux";
+
+export type BrandingFilter = "identity" | "print" | "environments";
+
+export type GalleryPiece = {
+  id: string;
+  project: string;
+  label: string;
+  image: ImageAsset;
+  caseStudySlug?: string;
+  filter?: BrandingFilter;
+};
+
+export type ProductPlaceholder = {
+  title: string;
+  body: string;
+  size?: "lead" | "tile";
+};
+
+export type ColorSwatch = {
+  name: string;
+  hex: string;
+};
+
+export type WorkService = {
+  slug: WorkServiceSlug;
+  href: `/projects/${WorkServiceSlug}`;
+  navLabel: string;
+  cardTitle: string;
+  eyebrow: "SERVICE" | "COMBINED SERVICE";
+  titleLines: [string, string];
+  lead: string;
+  included: [string, string, string, string];
+  cardCta: string;
+  cardImage?: ImageAsset;
+  cardVisual?: "product-diagram";
+  layout: "ux" | "masonry" | "placeholders" | "sequence";
+  pieces: GalleryPiece[];
+  placeholders?: ProductPlaceholder[];
+  systemClose?: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    image: ImageAsset;
+    swatches: ColorSwatch[];
+    caseStudySlug: string;
+  };
+};

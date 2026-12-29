@@ -3,16 +3,16 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import {
   getAbout,
-  getProjects,
   getServices,
   getTestimonials,
+  getWorkServices,
 } from '@/lib/content';
 import { HeroClarity } from '@/components/home/hero-clarity';
 import { Testimonials } from '@/components/home/testimonials';
-import { ProjectCard } from '@/components/projects/project-card';
 import { ClosingCta } from '@/components/layout/closing-cta';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Eyebrow } from '@/components/ui/eyebrow';
+import { ServiceChooser } from '@/components/work/service-chooser';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = {
@@ -20,13 +20,12 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [projects, services, about, testimonials] = await Promise.all([
-    getProjects(),
+  const [workServices, services, about, testimonials] = await Promise.all([
+    getWorkServices(),
     getServices(),
     getAbout(),
     getTestimonials(),
   ]);
-  const [opusOrtho, amplify, aioko] = projects;
 
   return (
     <>
@@ -97,7 +96,7 @@ export default async function HomePage() {
             href="/projects"
             className="group inline-flex items-center gap-2 self-start text-sm text-fg-muted transition-colors hover:text-fg md:self-auto"
           >
-            All case studies
+            See the work
             <ArrowRight
               className="size-4 transition-transform group-hover:translate-x-1"
               strokeWidth={1.75}
@@ -106,27 +105,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <ProjectCard
-          project={opusOrtho}
-          index={0}
-          feature
-          sizes="(min-width: 1024px) 62vw, 94vw"
-        />
-
-        <div className="mt-20 grid gap-16 md:mt-28 md:grid-cols-12 md:gap-8">
-          <ProjectCard
-            project={amplify}
-            index={1}
-            className="md:col-span-7"
-            sizes="(min-width: 768px) 56vw, 94vw"
-          />
-          <ProjectCard
-            project={aioko}
-            index={2}
-            className="md:col-span-5 md:mt-40"
-            sizes="(min-width: 768px) 40vw, 94vw"
-          />
-        </div>
+        <ServiceChooser services={workServices} headingId="work-title" showIntro={false} />
       </section>
 
       {/* Capabilities & ABCD Method */}

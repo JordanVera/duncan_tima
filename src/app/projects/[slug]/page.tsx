@@ -53,7 +53,7 @@ export default async function CaseStudyPage(props: PageProps<"/projects/[slug]">
           className="group inline-flex items-center gap-2 py-2 text-sm text-fg-muted transition-colors hover:text-fg"
         >
           <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" strokeWidth={1.75} aria-hidden />
-          All work
+          All services
         </Link>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">

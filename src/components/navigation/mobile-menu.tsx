@@ -7,7 +7,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/ui/logo";
-import { navLinks, siteConfig } from "@/lib/site-config";
+import { navHrefForPath, navLinks, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/cn";
 import { duration, ease } from "@/lib/motion";
 import { ThemeToggle } from "./theme-toggle";
@@ -145,7 +145,10 @@ export function MobileMenu({
                   <nav aria-label="Mobile" className="px-4 pt-10 sm:px-5">
                     <ul className="flex flex-col">
                       {items.map((link, i) => {
-                        const current = pathname === link.href || pathname.startsWith(`${link.href}/`);
+                        const current =
+                          link.href === "/contact"
+                            ? pathname === "/contact"
+                            : navHrefForPath(pathname) === link.href;
                         return (
                           <motion.li
                             key={link.href}
