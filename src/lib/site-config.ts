@@ -69,10 +69,23 @@ export const siteConfig = {
 } as const;
 
 export const navLinks = [
-  { href: '/projects', label: 'Work' },
-  { href: '/services', label: 'Services' },
+  { href: '/projects/ux-ui', label: 'UX/UI' },
+  { href: '/projects/branding', label: 'Graphic design & branding' },
+  { href: '/projects/product-design', label: 'Product design' },
+  { href: '/projects/brand-and-ux', label: 'Brand + UX/UI' },
   { href: '/about', label: 'About' },
 ] as const;
+
+const caseStudyNavHref: Record<string, (typeof navLinks)[number]['href']> = {
+  '/projects/opus-ortho': '/projects/brand-and-ux',
+  '/projects/amplify': '/projects/branding',
+  '/projects/aioko': '/projects/branding',
+};
+
+export function navHrefForPath(pathname: string) {
+  if (caseStudyNavHref[pathname]) return caseStudyNavHref[pathname];
+  return navLinks.find((link) => pathname === link.href || pathname.startsWith(`${link.href}/`))?.href ?? null;
+}
 
 export function mailto(subject: string, body?: string) {
   const params = new URLSearchParams({ subject });

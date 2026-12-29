@@ -72,6 +72,11 @@ The theme-to-file mapping lives in `siteConfig.logo` (`src/lib/site-config.ts`).
 | 6 | `public/images/projects/opus-ortho/opus-story-cards.png` | 1254×1254 | contain |
 | 7 | `public/images/projects/opus-ortho/opus-business-card-lavender.png` | 1671×941 | contain |
 | 8 | `public/images/projects/opus-ortho/opus-portrait.png` | 1672×941 | contain |
+| 9 | `public/images/projects/opus-ortho/opus-home-screen.png` | 530×292 | contain |
+| 10 | `public/images/projects/opus-ortho/opus-aligners-screen.png` | 528×272 | contain |
+| 11 | `public/images/projects/opus-ortho/opus-consult-form.png` | 528×300 | contain |
+
+The three screen crops were taken from `opus-website-board.png` for the UX/UI and Brand + UX/UI galleries.
 
 ## Testimonials (`public/images/testimonials/`)
 

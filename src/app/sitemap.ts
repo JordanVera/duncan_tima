@@ -4,7 +4,17 @@ import { siteConfig } from '@/lib/site-config';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjects();
-  const pages = ['', '/projects', '/services', '/about', '/contact'].map(
+  const pages = [
+    '',
+    '/projects',
+    '/projects/ux-ui',
+    '/projects/branding',
+    '/projects/product-design',
+    '/projects/brand-and-ux',
+    '/services',
+    '/about',
+    '/contact',
+  ].map(
     (path) => ({
       url: `${siteConfig.url}${path}`,
       changeFrequency: 'monthly' as const,

@@ -6,11 +6,10 @@ import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { Logo } from '@/components/ui/logo';
-import { navLinks, siteConfig } from '@/lib/site-config';
+import { navHrefForPath, navLinks, siteConfig } from '@/lib/site-config';
 import { cn } from '@/lib/cn';
 import { spring } from '@/lib/motion';
 import { ThemeToggle } from './theme-toggle';
-import { ProjectsDisclosure } from './projects-disclosure';
 import { MobileMenu } from './mobile-menu';
 
 export type NavProject = {
@@ -33,7 +32,7 @@ export function NavBar({ projects }: { projects: NavProject[] }) {
 
   useMotionValueEvent(scrollY, 'change', (y) => setCompact(y > 40));
 
-  const active = navLinks.find((l) => isActive(pathname, l.href))?.href ?? null;
+  const active = navHrefForPath(pathname);
   const highlight = hovered ?? active;
   const talkActive = isActive(pathname, '/contact');
 
@@ -75,7 +74,6 @@ export function NavBar({ projects }: { projects: NavProject[] }) {
           >
             {navLinks.map((link) => {
               const isCurrent = active === link.href;
-              const isProjects = link.href === '/projects';
               return (
                 <li key={link.href} className="relative flex items-center">
                   <Link
@@ -85,8 +83,7 @@ export function NavBar({ projects }: { projects: NavProject[] }) {
                     onFocus={() => setHovered(link.href)}
                     onBlur={() => setHovered(null)}
                     className={cn(
-                      'relative flex h-10 items-center rounded-full px-4 text-sm transition-colors duration-200',
-                      isProjects && 'pr-1.5',
+                      'relative flex h-10 items-center rounded-full px-3 text-[13px] transition-colors duration-200 xl:px-4 xl:text-sm',
                       isCurrent || highlight === link.href
                         ? 'text-fg'
                         : 'text-fg-muted',
@@ -96,10 +93,7 @@ export function NavBar({ projects }: { projects: NavProject[] }) {
                       <motion.span
                         layoutId="nav-pill"
                         transition={spring}
-                        className={cn(
-                          'absolute inset-0 rounded-full bg-surface-3',
-                          isProjects && '-right-8',
-                        )}
+                        className="absolute inset-0 rounded-full bg-surface-3"
                         aria-hidden
                       />
                     )}
@@ -113,13 +107,6 @@ export function NavBar({ projects }: { projects: NavProject[] }) {
                       {link.label}
                     </span>
                   </Link>
-                  {isProjects && (
-                    <ProjectsDisclosure
-                      projects={projects}
-                      pathname={pathname}
-                      onHover={() => setHovered(link.href)}
-                    />
-                  )}
                 </li>
               );
             })}
